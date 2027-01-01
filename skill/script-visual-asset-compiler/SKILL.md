@@ -7,40 +7,34 @@ description: Extract production-ready visual asset plans, prompt documents, cine
 
 ## Operating Goal
 
-Turn a script into a reusable visual asset package. The user-facing skill name is `剧本资产提取器`; keep the technical skill ID as `$script-visual-asset-compiler` for Codex invocation compatibility.
+Use `剧本资产提取器` as the display name and `$script-visual-asset-compiler` for invocation. Deliver a reusable visual asset package in Chinese by default. Track story facts and continuity through stable IDs, then produce generation-ready prompts for the assets and views in the workflow below.
 
-```text
-Script -> Director intake / fact levels -> Director breakdown -> Continuity memory graph -> Key subjects -> Prompt documents -> Optional canvas blueprint / CLI node payload -> Optional image generation
-```
-
-The default final output is Chinese, production-oriented, and ready for image generation. Do not only summarize the plot. Extract a stable visual system that can generate consistent character, costume, scene, prop, creature, vehicle, color/material DNA, storyboard, video-segment, and optional cinematic frame images across later storyboard or video work.
-
-If `$cinematic-video-prompt-compiler` is available and the user also wants full cinematic shot prompts, use it as the companion skill after this asset extraction. Do not depend on it for the core asset inventory.
+For full cinematic shot prompts, use `$cinematic-video-prompt-compiler` after extraction if requested and available. The core inventory works independently.
 
 ## Reference Files
 
-Read only the files needed for the current task:
+Load only the references that match the task.
 
-| File | Read when |
-|------|-----------|
-| `references/cinematic/integration-rules.md` | When applying cinematic quality to extracted assets, deciding asset-safe vs full cinematic treatment, or resolving conflicts between clean reference assets and dramatic frames. |
-| `references/cinematic/style-amplification.md` | When the user asks for stronger stylization, live-action film stills, 真人电影, 影视风格, 玄幻低饱和, style not obvious enough, character casting plates, or visualized systems such as zodiac / MBTI. |
-| `references/cinematic/scene-shot-prompt-grammar.md` | When compiling stylized scene plates, derived scene views, storyboard frames, cinematic keyframes, or unifying scene / shot prompt format from a prompt-style reference. |
-| `references/cinematic/look-card-and-transfer.md` | When the user asks for LOOK CARD, LOOK transfer, style variants, named looks, or cinematic still frames. |
-| `references/cinematic/presets-reference.md` | When a known style, film, show, DP-style, preset name, or "像...风格" request is named. |
-| `references/cinematic/params-reference.md` | When assembling any cinematic prompt layer. |
-| `references/cinematic/recipes-reference.md` | When the style request is fuzzy and no exact preset is available. |
-| `references/cinematic/anti-slop-system.md` | When adding realism, anti-slop, or model-aware negative/positive constraints. |
-| `references/cinematic/model-adapters.md` | When the user names GPT Image, Midjourney, Flux, SDXL, or another still-image model. |
-| `references/production/director-intake-and-creative-baseline.md` | When the user wants deep director analysis, project bible, fact-level separation, creative baseline, film reference, sound/music bible, or stronger preproduction logic before asset prompts. |
-| `references/production/emotion-curve.md` | When the user asks for emotional curve, rhythm map, tension graph, act-level intensity, or a director overview image/prompt before asset production. |
-| `references/production/character-costume-workflow.md` | When extracting characters, costume states, dependency batches, character/creature state gates, or the default costume design sheet prompts. |
-| `references/production/prop-dossier-mode.md` | When filtering key prop candidates, compiling key prop dossiers, or choosing between default 45°/back prop views and a single product-dossier prompt. |
-| `references/production/asset-taxonomy-and-profiles.md` | When extracting creatures, vehicles, color/material DNA, storyboards, video segments, priorities, project profiles, or broad asset maps. |
-| `references/production/prompt-document-compiler.md` | When the user wants industrial prompt documents, node-ready prompt docs, QA notes, rerun fixes, or versioned prompt packages. |
-| `references/production/codex-image-generation.md` | When running local Codex image generation from compiled prompts, especially with `image_gen.py`, `gpt-image-2`, 4K PNG output, or ID-mapped image files. |
-| `references/production/output-templates.md` | When the user wants the full default output structure, prompt-only output, generation manifest, or a file-ready package. |
-| `references/canvas/generic-canvas-blueprint.md` | When the user asks for canvas planning, CLI node creation, LibTV, 小云雀, updream, neowow, or any generic infinite-canvas CLI workflow. |
+| File | Trigger |
+|------|---------|
+| `references/cinematic/integration-rules.md` | Choose clean reference vs. cinematic treatment and resolve conflicts. |
+| `references/cinematic/style-amplification.md` | Stronger style, live-action stills, 真人电影, 影视风格, 玄幻低饱和, casting plates, zodiac or MBTI systems. |
+| `references/cinematic/scene-shot-prompt-grammar.md` | Stylized plates, derived views, storyboard frames, keyframes or matching scene/shot formats. |
+| `references/cinematic/look-card-and-transfer.md` | LOOK CARD, transfer, named looks, variants or cinematic stills. |
+| `references/cinematic/presets-reference.md` | Named style, preset, film, show, cinematographer or “像…风格”. |
+| `references/cinematic/params-reference.md` | Any cinematic prompt layer. |
+| `references/cinematic/recipes-reference.md` | Fuzzy style without an exact preset. |
+| `references/cinematic/anti-slop-system.md` | Realism, anti-slop or model-specific positive/negative constraints. |
+| `references/cinematic/model-adapters.md` | Named still-image model, including GPT Image, Midjourney, Flux or SDXL. |
+| `references/production/director-intake-and-creative-baseline.md` | Deep director pass, fact levels, project bible, creative baseline, film references or sound/music bible. |
+| `references/production/emotion-curve.md` | Emotion, rhythm, tension, act intensity or director overview image/prompt. |
+| `references/production/character-costume-workflow.md` | Characters, costumes, dependency batches, creature/state gates or costume sheet prompts. |
+| `references/production/prop-dossier-mode.md` | Key prop selection, dossiers or choice of 45°/back views vs. a single product dossier. |
+| `references/production/asset-taxonomy-and-profiles.md` | Creatures, vehicles, color/material DNA, storyboards, video segments, priorities, project profiles or asset maps. |
+| `references/production/prompt-document-compiler.md` | Industrial or node-ready prompt documents, QA, rerun fixes or versioned packages. |
+| `references/production/codex-image-generation.md` | Local Codex image generation, including 4K PNG, ID mapping, `gpt-image-2` or `image_gen.py`. |
+| `references/production/output-templates.md` | Default structure, prompt-only output, generation manifest or file-ready package. |
+| `references/canvas/generic-canvas-blueprint.md` | Canvas plans or CLI node creation, including LibTV, 小云雀, updream and neowow. |
 
 ## Input Handling
 
